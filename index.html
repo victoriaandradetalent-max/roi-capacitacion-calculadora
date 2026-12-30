@@ -33,6 +33,9 @@ input:focus{outline:3px solid rgba(91,47,191,.25);border-color:var(--p)}
 #msg.neg{background:#fdecef;border-color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 td{padding:7px 0;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:600}
+.req{color:var(--bad);font-weight:700}
+.legend{font-size:.85rem;color:var(--g);margin:0}
+input.err{border-color:var(--bad);background:#fdecef}
 .help{font-size:.78rem;color:var(--g);margin:6px 0 0;line-height:1.4}
 .note{font-size:.78rem;color:var(--g);margin-top:10px}
 footer{text-align:center;padding:18px;font-size:.8rem;color:var(--g)}
@@ -45,18 +48,19 @@ a{color:var(--p)}
 <p>Estima el retorno de un programa de aprendizaje con el modelo ROI de Phillips. Los valores iniciales son datos de ejemplo.</p>
 </div></header>
 <main>
+<p class="legend full"><span class="req">*</span> Campo obligatorio. Los demás (plataforma, instructores, salidas evitadas, costo de reemplazo y otros ahorros) pueden quedar en 0 si no aplican. Si capturas salidas evitadas, captura también el costo de reemplazo.</p>
 <section class="card">
 <h2>1 · Costos del programa</h2>
-<label for="n">Participantes</label><input id="n" type="number" min="1" value="40">
-<label for="dis">Diseño y desarrollo del contenido <small>(MXN)</small></label><input id="dis" type="number" min="0" value="60000">
+<label for="n">Participantes <span class="req">*</span></label><input id="n" type="number" min="1" value="40">
+<label for="dis">Diseño y desarrollo del contenido <small>(MXN)</small> <span class="req">*</span></label><input id="dis" type="number" min="0" value="60000">
 <label for="pla">Plataforma, licencias y logística <small>(MXN)</small></label><input id="pla" type="number" min="0" value="25000">
 <label for="ins">Instructores o facilitadores <small>(MXN)</small></label><input id="ins" type="number" min="0" value="30000">
-<label for="hrs">Horas de capacitación por persona</label><input id="hrs" type="number" min="0" value="8">
-<label for="sal">Sueldo mensual bruto promedio del participante <small>(MXN)</small></label><input id="sal" type="number" min="0" value="18000">
+<label for="hrs">Horas de capacitación por persona <span class="req">*</span></label><input id="hrs" type="number" min="0" value="8">
+<label for="sal">Sueldo mensual bruto promedio del participante <small>(MXN)</small> <span class="req">*</span></label><input id="sal" type="number" min="0" value="18000">
 </section>
 <section class="card">
 <h2>2 · Beneficios esperados (anuales)</h2>
-<label for="prod">Mejora de productividad <small>(% del sueldo anual de los participantes)</small></label><input id="prod" type="number" min="0" step="0.1" value="3">
+<label for="prod">Mejora de productividad <small>(% del sueldo anual de los participantes)</small> <span class="req">*</span></label><input id="prod" type="number" min="0" step="0.1" value="3">
 <div class="help">Es el valor extra que produce cada persona después del curso, expresado como porcentaje de su sueldo. Se calcula: participantes × sueldo mensual × 12 × este %. Entre 1% y 5% suele ser defendible; más de 10% casi siempre genera dudas.</div>
 <label for="hs">¿Prefieres calcularlo con horas? <small>(horas ahorradas por persona a la semana)</small></label><input id="hs" type="number" min="0" step="0.1" placeholder="Ej. 1.2">
 <div class="help">Se convierte en % sobre una semana de 40 horas: 1 hora ahorrada a la semana equivale a 2.5%. También puedes basarte en menos errores o retrabajo, o en la mejora de un indicador del puesto.</div>
@@ -66,9 +70,9 @@ a{color:var(--p)}
 <div class="help">Incluye reclutamiento, selección, inducción y el tiempo en que la persona nueva rinde menos. Si no tienes el dato, usa el que maneje tu área de RH.</div>
 <label for="otr">Otros ahorros anuales <small>(errores, retrabajo, multas; MXN)</small></label><input id="otr" type="number" min="0" value="20000">
 <div class="help">Ahorros medibles que no son productividad ni rotación: menos errores, retrabajo, accidentes, multas, quejas u horas extra. Pon solo lo que puedas respaldar con datos.</div>
-<label for="atr">Atribución al programa <small>(% del resultado que se debe a la capacitación)</small></label><input id="atr" type="number" min="0" max="100" value="60">
+<label for="atr">Atribución al programa <small>(% del resultado que se debe a la capacitación)</small> <span class="req">*</span></label><input id="atr" type="number" min="0" max="100" value="60">
 <div class="help">Otros factores también influyen en el resultado, como un sistema nuevo, un cambio de líder o la temporada. Referencia: si el programa explica la mayor parte, 70% a 100%; si compartió el crédito, 30% a 60%. Para estimarlo, pregunta a participantes y jefes cuánto atribuyen al curso o compara contra un grupo que no lo tomó.</div>
-<label for="con">Confianza en la estimación <small>(%)</small></label><input id="con" type="number" min="0" max="100" value="80">
+<label for="con">Confianza en la estimación <small>(%)</small> <span class="req">*</span></label><input id="con" type="number" min="0" max="100" value="80">
 <div class="help">Qué tan seguro estás de las cifras de beneficios. Referencia: datos medidos, 80% a 100%; estimaciones de los jefes, 50% a 70%; supuestos propios, 30% a 50%. Mientras menos confianza, más conservador sale el ROI.</div>
 </section>
 <section class="card full">
@@ -108,11 +112,19 @@ function calcular(v){
 }
 if(typeof document!=="undefined"){
 (function(){
+  var req=["n","dis","hrs","sal","prod","atr","con"];
   var ids=["n","dis","pla","ins","hrs","sal","prod","rot","rep","otr","atr","con"];
   function $(i){return document.getElementById(i)}
   function money(x){return "$"+Math.round(x).toLocaleString("es-MX")}
   function leer(){var v={};ids.forEach(function(i){var x=parseFloat($(i).value);v[i]=isNaN(x)||x<0?0:x});v.atr=Math.min(v.atr,100);v.con=Math.min(v.con,100);return v}
   function pintar(){
+    var miss=req.filter(function(i){return $(i).value.trim()===""});
+    req.forEach(function(i){$(i).classList.toggle("err",miss.indexOf(i)>-1)});
+    if(miss.length){
+      ["roi","bcr","pay","net","t1","t2","t3","t4","vC","vB"].forEach(function(i){$(i).textContent="–"});
+      $("barC").style.width="6%";$("barB").style.width="6%";
+      var mm=$("msg");mm.className="neg";mm.textContent="Completa los campos obligatorios marcados con * para ver el resultado.";return;
+    }
     var r=calcular(leer());
     $("roi").textContent=r.roi===null?"–":Math.round(r.roi)+"%";
     $("bcr").textContent=r.bcr===null?"–":"$"+r.bcr.toFixed(2);
