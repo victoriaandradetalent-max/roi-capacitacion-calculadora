@@ -61,10 +61,15 @@ a{color:var(--p)}
 <label for="hs">¿Prefieres calcularlo con horas? <small>(horas ahorradas por persona a la semana)</small></label><input id="hs" type="number" min="0" step="0.1" placeholder="Ej. 1.2">
 <div class="help">Se convierte en % sobre una semana de 40 horas: 1 hora ahorrada a la semana equivale a 2.5%. También puedes basarte en menos errores o retrabajo, o en la mejora de un indicador del puesto.</div>
 <label for="rot">Salidas evitadas en el año <small>(personas)</small></label><input id="rot" type="number" min="0" value="2">
+<div class="help">Personas que se habrían ido sin el programa y se quedaron. Cuéntalas solo si hay evidencia, por ejemplo la rotación del grupo antes y después. Si no tienes el dato, déjalo en 0.</div>
 <label for="rep">Costo de reemplazar a una persona <small>(MXN)</small></label><input id="rep" type="number" min="0" value="60000">
+<div class="help">Incluye reclutamiento, selección, inducción y el tiempo en que la persona nueva rinde menos. Si no tienes el dato, usa el que maneje tu área de RH.</div>
 <label for="otr">Otros ahorros anuales <small>(errores, retrabajo, multas; MXN)</small></label><input id="otr" type="number" min="0" value="20000">
+<div class="help">Ahorros medibles que no son productividad ni rotación: menos errores, retrabajo, accidentes, multas, quejas u horas extra. Pon solo lo que puedas respaldar con datos.</div>
 <label for="atr">Atribución al programa <small>(% del resultado que se debe a la capacitación)</small></label><input id="atr" type="number" min="0" max="100" value="60">
+<div class="help">Otros factores también influyen en el resultado, como un sistema nuevo, un cambio de líder o la temporada. Referencia: si el programa explica la mayor parte, 70% a 100%; si compartió el crédito, 30% a 60%. Para estimarlo, pregunta a participantes y jefes cuánto atribuyen al curso o compara contra un grupo que no lo tomó.</div>
 <label for="con">Confianza en la estimación <small>(%)</small></label><input id="con" type="number" min="0" max="100" value="80">
+<div class="help">Qué tan seguro estás de las cifras de beneficios. Referencia: datos medidos, 80% a 100%; estimaciones de los jefes, 50% a 70%; supuestos propios, 30% a 50%. Mientras menos confianza, más conservador sale el ROI.</div>
 </section>
 <section class="card full">
 <h2>Resultados</h2>
