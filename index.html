@@ -33,6 +33,7 @@ input:focus{outline:3px solid rgba(91,47,191,.25);border-color:var(--p)}
 #msg.neg{background:#fdecef;border-color:var(--bad)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 td{padding:7px 0;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:600}
+.help{font-size:.78rem;color:var(--g);margin:6px 0 0;line-height:1.4}
 .note{font-size:.78rem;color:var(--g);margin-top:10px}
 footer{text-align:center;padding:18px;font-size:.8rem;color:var(--g)}
 a{color:var(--p)}
@@ -55,7 +56,10 @@ a{color:var(--p)}
 </section>
 <section class="card">
 <h2>2 · Beneficios esperados (anuales)</h2>
-<label for="prod">Mejora de productividad <small>(% sobre el sueldo anual de los participantes)</small></label><input id="prod" type="number" min="0" step="0.1" value="3">
+<label for="prod">Mejora de productividad <small>(% del sueldo anual de los participantes)</small></label><input id="prod" type="number" min="0" step="0.1" value="3">
+<div class="help">Es el valor extra que produce cada persona después del curso, expresado como porcentaje de su sueldo. Se calcula: participantes × sueldo mensual × 12 × este %. Entre 1% y 5% suele ser defendible; más de 10% casi siempre genera dudas.</div>
+<label for="hs">¿Prefieres calcularlo con horas? <small>(horas ahorradas por persona a la semana)</small></label><input id="hs" type="number" min="0" step="0.1" placeholder="Ej. 1.2">
+<div class="help">Se convierte en % sobre una semana de 40 horas: 1 hora ahorrada a la semana equivale a 2.5%. También puedes basarte en menos errores o retrabajo, o en la mejora de un indicador del puesto.</div>
 <label for="rot">Salidas evitadas en el año <small>(personas)</small></label><input id="rot" type="number" min="0" value="2">
 <label for="rep">Costo de reemplazar a una persona <small>(MXN)</small></label><input id="rep" type="number" min="0" value="60000">
 <label for="otr">Otros ahorros anuales <small>(errores, retrabajo, multas; MXN)</small></label><input id="otr" type="number" min="0" value="20000">
@@ -120,6 +124,7 @@ if(typeof document!=="undefined"){
     else{m.className="neg";m.textContent="Con estos supuestos el programa no recupera su costo en el primer año. Revisa la atribución, los beneficios esperados o el tamaño del grupo."}
   }
   ids.forEach(function(i){$(i).addEventListener("input",pintar)});
+  $("hs").addEventListener("input",function(){var h=parseFloat($("hs").value);if(!isNaN(h)&&h>=0){$("prod").value=Math.round(h/40*1000)/10;pintar()}});
   pintar();
 })();
 }
