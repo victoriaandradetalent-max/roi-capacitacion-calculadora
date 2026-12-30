@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de ROI de capacitación · Victoria Andrade</title>
+<style>
+:root{--p:#5B2FBF;--pd:#3B1D7A;--l:#EFE9FB;--m:#5EE6B8;--t:#1f1b2e;--g:#6b6580;--bad:#d64562}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;color:var(--t);background:linear-gradient(180deg,var(--l),#e9fbf5);min-height:100vh}
+header{background:linear-gradient(120deg,var(--pd),#6D3BD2);color:#fff;padding:28px 20px}
+header .w,main{max-width:1000px;margin:0 auto}
+h1{font-family:Montserrat,"Segoe UI",Arial,sans-serif;margin:0 0 6px;font-size:1.7rem}
+header p{margin:0;opacity:.9}
+main{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(59,29,122,.08)}
+.card h2{font-family:Montserrat,"Segoe UI",Arial,sans-serif;font-size:1.05rem;color:var(--p);margin:0 0 12px}
+label{display:block;font-size:.85rem;margin:10px 0 4px;font-weight:600}
+label small{font-weight:400;color:var(--g)}
+input{width:100%;padding:11px 12px;border:1.5px solid #d9d2ee;border-radius:10px;font-size:1rem;min-height:44px}
+input:focus{outline:3px solid rgba(91,47,191,.25);border-color:var(--p)}
+.full{grid-column:1/-1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:var(--l);border-radius:14px;padding:14px;text-align:center}
+.kpi b{display:block;font-size:1.6rem;color:var(--pd);font-family:Montserrat,Arial,sans-serif}
+.kpi span{font-size:.8rem;color:var(--g)}
+.kpi.main{background:linear-gradient(120deg,var(--p),#6D3BD2)}
+.kpi.main b,.kpi.main span{color:#fff}
+.bar{height:26px;border-radius:8px;margin:6px 0 14px;display:flex;align-items:center;padding-left:10px;color:#fff;font-size:.8rem;font-weight:600;min-width:6%;transition:width .3s}
+.bar.c{background:var(--pd)}.bar.b{background:#1fae82}
+#msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:#e9fbf5;border-left:5px solid var(--m);font-size:.95rem}
+#msg.neg{background:#fdecef;border-color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 0;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:600}
+.note{font-size:.78rem;color:var(--g);margin-top:10px}
+footer{text-align:center;padding:18px;font-size:.8rem;color:var(--g)}
+a{color:var(--p)}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Calculadora de ROI de capacitación</h1>
+<p>Estima el retorno de un programa de aprendizaje con el modelo ROI de Phillips. Los valores iniciales son datos de ejemplo.</p>
+</div></header>
+<main>
+<section class="card">
+<h2>1 · Costos del programa</h2>
+<label for="n">Participantes</label><input id="n" type="number" min="1" value="40">
+<label for="dis">Diseño y desarrollo del contenido <small>(MXN)</small></label><input id="dis" type="number" min="0" value="60000">
+<label for="pla">Plataforma, licencias y logística <small>(MXN)</small></label><input id="pla" type="number" min="0" value="25000">
+<label for="ins">Instructores o facilitadores <small>(MXN)</small></label><input id="ins" type="number" min="0" value="30000">
+<label for="hrs">Horas de capacitación por persona</label><input id="hrs" type="number" min="0" value="8">
+<label for="sal">Sueldo mensual bruto promedio del participante <small>(MXN)</small></label><input id="sal" type="number" min="0" value="18000">
+</section>
+<section class="card">
+<h2>2 · Beneficios esperados (anuales)</h2>
+<label for="prod">Mejora de productividad <small>(% sobre el sueldo anual de los participantes)</small></label><input id="prod" type="number" min="0" step="0.1" value="3">
+<label for="rot">Salidas evitadas en el año <small>(personas)</small></label><input id="rot" type="number" min="0" value="2">
+<label for="rep">Costo de reemplazar a una persona <small>(MXN)</small></label><input id="rep" type="number" min="0" value="60000">
+<label for="otr">Otros ahorros anuales <small>(errores, retrabajo, multas; MXN)</small></label><input id="otr" type="number" min="0" value="20000">
+<label for="atr">Atribución al programa <small>(% del resultado que se debe a la capacitación)</small></label><input id="atr" type="number" min="0" max="100" value="60">
+<label for="con">Confianza en la estimación <small>(%)</small></label><input id="con" type="number" min="0" max="100" value="80">
+</section>
+<section class="card full">
+<h2>Resultados</h2>
+<div class="kpis">
+<div class="kpi main"><b id="roi">–</b><span>ROI</span></div>
+<div class="kpi"><b id="bcr">–</b><span>Beneficio por cada $1 invertido</span></div>
+<div class="kpi"><b id="pay">–</b><span>Recuperación de la inversión</span></div>
+<div class="kpi"><b id="net">–</b><span>Beneficio neto anual</span></div>
+</div>
+<div style="margin-top:16px">
+<div>Costo total</div><div class="bar c" id="barC"><span id="vC"></span></div>
+<div>Beneficio ajustado</div><div class="bar b" id="barB"><span id="vB"></span></div>
+</div>
+<table>
+<tr><td>Costos directos (diseño, plataforma, instructores)</td><td id="t1"></td></tr>
+<tr><td>Costo del tiempo de los participantes</td><td id="t2"></td></tr>
+<tr><td>Beneficio bruto anual</td><td id="t3"></td></tr>
+<tr><td>Beneficio ajustado (atribución × confianza)</td><td id="t4"></td></tr>
+</table>
+<div id="msg"></div>
+<p class="note">Fórmulas: ROI = (beneficio ajustado − costo total) ÷ costo total × 100. El tiempo de los participantes se valúa con 160 horas de trabajo al mes. Es una estimación para decidir y comunicar resultados, no un dato contable.</p>
+</section>
+</main>
+<footer>Hecho por Victoria Andrade · <a href="https://github.com/victoriaandradetalent-max">GitHub</a> · <a href="https://www.linkedin.com/in/victoria-andrade-606112136">LinkedIn</a></footer>
+<script>
+function calcular(v){
+  var directos=v.dis+v.pla+v.ins;
+  var tiempo=v.n*v.hrs*(v.sal/160);
+  var costo=directos+tiempo;
+  var bruto=v.n*v.sal*12*(v.prod/100)+v.rot*v.rep+v.otr;
+  var aj=bruto*(v.atr/100)*(v.con/100);
+  var neto=aj-costo;
+  return {directos:directos,tiempo:tiempo,costo:costo,bruto:bruto,aj:aj,neto:neto,
+    roi:costo>0?neto/costo*100:null,bcr:costo>0?aj/costo:null,
+    pay:aj>0?costo/(aj/12):null};
+}
+if(typeof document!=="undefined"){
+(function(){
+  var ids=["n","dis","pla","ins","hrs","sal","prod","rot","rep","otr","atr","con"];
+  function $(i){return document.getElementById(i)}
+  function money(x){return "$"+Math.round(x).toLocaleString("es-MX")}
+  function leer(){var v={};ids.forEach(function(i){var x=parseFloat($(i).value);v[i]=isNaN(x)||x<0?0:x});v.atr=Math.min(v.atr,100);v.con=Math.min(v.con,100);return v}
+  function pintar(){
+    var r=calcular(leer());
+    $("roi").textContent=r.roi===null?"–":Math.round(r.roi)+"%";
+    $("bcr").textContent=r.bcr===null?"–":"$"+r.bcr.toFixed(2);
+    $("pay").textContent=r.pay===null?"No se recupera":(r.pay<1?"menos de 1 mes":r.pay.toFixed(1)+" meses");
+    $("net").textContent=money(r.neto);
+    $("t1").textContent=money(r.directos);$("t2").textContent=money(r.tiempo);
+    $("t3").textContent=money(r.bruto);$("t4").textContent=money(r.aj);
+    var mx=Math.max(r.costo,r.aj,1);
+    $("barC").style.width=Math.max(6,r.costo/mx*100)+"%";$("barB").style.width=Math.max(6,r.aj/mx*100)+"%";
+    $("vC").textContent=money(r.costo);$("vB").textContent=money(r.aj);
+    var m=$("msg");
+    if(r.roi===null){m.className="";m.textContent="Captura los costos del programa para calcular el ROI."}
+    else if(r.neto>=0){m.className="";m.textContent="Con estos supuestos el programa se paga solo: por cada peso invertido regresan $"+r.bcr.toFixed(2)+" en un año."}
+    else{m.className="neg";m.textContent="Con estos supuestos el programa no recupera su costo en el primer año. Revisa la atribución, los beneficios esperados o el tamaño del grupo."}
+  }
+  ids.forEach(function(i){$(i).addEventListener("input",pintar)});
+  pintar();
+})();
+}
+</script>
+</body>
+</html>
